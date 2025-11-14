@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    
+</body>
+
+    <script>
+        let x = [100, 200, 10, 30, 400, 45, 27, 25, 300];
+
+let n = x.length;
+let operasi = 0;
+let swap = 0; 
+
+operasi++; 
+
+for (let i = 0; i < n; i++) {
+    operasi++;
+    operasi++;
+
+    operasi++;
+
+    if (x[i] > x[i + 1]) {
+        let temp = x[i];
+        x[i] = x[i + 1];
+        x[i + 1] = temp;
+        operasi++;
+        swap++;
+    }
+}
+
+let kompleksitas = 1 + 3*n + swap;
+
+console.log("Output array:", x);
+console.log("Total operasi(n):", operasi);
+console.log(`Jumlah swap: ${swap}`)
+// console.log(`Kompleksitas: 1 + 3n + ${swap}`);
+console.log("Total Kompleksitas: 1 + 3n + swap = 1 + 3(" + n + ") + " + swap + " = " + kompleksitas);
+    </script>
+
+</html>

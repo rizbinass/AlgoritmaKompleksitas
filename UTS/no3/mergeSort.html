@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mergeSort</title>
+</head>
+<body>
+
+<script>
+
+    function mergeSort(data) {
+
+        if (data.length <= 1) {
+            return data;
+        }
+
+        let tengah = Math.floor(data.length / 2);
+        let kiri = mergeSort(data.slice(0, tengah));
+        let kanan = mergeSort(data.slice(tengah));
+
+        document.write("Pisah → [" + kiri.join(", ") + "] | [" + kanan.join(", ") + "]<br>");
+
+        let hasil = [];
+        let i = 0;
+        let j = 0;
+
+        while (i < kiri.length && j < kanan.length) {
+            document.write("Bandingkan " + kiri[i] + " & " + kanan[j] + "<br>");
+
+            if (kiri[i] < kanan[j]) {
+                hasil.push(kiri[i]);
+                i++;
+            } else {
+                hasil.push(kanan[j]);
+                j++;
+            }
+        }
+
+        while (i < kiri.length) hasil.push(kiri[i++]);
+        while (j < kanan.length) hasil.push(kanan[j++]);
+
+        document.write("Gabung → [" + hasil.join(", ") + "]<br><br>");
+
+        return hasil;
+    }
+
+    let data = [10, 8, 20, 15, 25, 35, 70, 20, 24, 10];
+
+    let hasilAkhir = mergeSort(data);
+    document.write("<hr>");
+    document.write(`<b>Data Awal:</b> [${data}]`)
+    document.write("<br>");
+    
+    document.write("<b>Hasil Akhir:</b> [" + hasilAkhir.join(", ") + "]");
+
+</script>
+
+</body>
+</html>

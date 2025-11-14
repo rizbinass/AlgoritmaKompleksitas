@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head><title>recursiveSort</title></head>
+<body>
+
+<script>
+
+    let hitungLoop = 0;
+
+    function recursiveSort(angka) {
+
+        if (angka.length <= 1) return angka;
+
+        let tengah = Math.floor(angka.length / 2);
+        let kiri = recursiveSort(angka.slice(0, tengah));
+        let kanan = recursiveSort(angka.slice(tengah));
+
+        let gabung = kiri.concat(kanan);
+        document.write("Gabung: [" + gabung.join(", ") + "]<br>");
+
+        for (let i = 0; i < gabung.length - 1; i++) {
+            for (let j = i + 1; j < gabung.length; j++) {
+
+                hitungLoop++;
+
+                if (gabung[i] > gabung[j]) {
+
+                    // Simpan dulu untuk ditampilkan
+                    let sebelum = gabung[i];
+                    let sesudah = gabung[j];
+
+                    // Tukar nilai
+                    let tmp = gabung[i];
+                    gabung[i] = gabung[j];
+                    gabung[j] = tmp;
+
+                    // OUTPUT JELAS: menukar apa
+                    document.write(
+                      "Menukar " + sebelum + " dengan " + sesudah +
+                      " → [" + gabung.join(", ") + "]<br>"
+                    );
+                }
+            }
+        }
+
+        return gabung;
+    }
+
+    let dataAwal = [10, 8, 20, 15, 25, 35, 70, 20, 24, 10];
+    let hasil = recursiveSort(dataAwal);
+
+    document.write("<hr>");
+    document.write("Hasil Akhir: [" + dataAwal + "]<br>");
+    document.write("Hasil Akhir: [" + hasil.join(", ") + "]<br>");
+    document.write("Total Loop: " + hitungLoop);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            insertionSort
+        </title>
+    </head>
+<body>
+
+<script>
+
+function insertionSort(arr) {
+
+    for (let i = 1; i < arr.length; i++) {
+
+        let key = arr[i];
+        let j = i - 1;
+
+        document.write("<br>Ambil " + key + "<br>");
+
+        while (j >= 0 && arr[j] > key) {
+            document.write("Geser " + arr[j] + " → kanan<br>");
+            arr[j + 1] = arr[j];
+            j--;
+        }
+
+        arr[j + 1] = key;
+        document.write("Letak " + key + " di posisi " + (j + 1) + "<br>");
+        document.write("Now: [" + arr.join(", ") + "]<br>");
+    }
+
+    return arr;
+}
+
+let data = [10, 8, 20, 15, 25, 35, 70, 20, 24, 10];
+
+
+
+let hasil = insertionSort(data.slice());
+document.write("<hr>");
+
+document.write("<b>Awal:</b> [" + data.join(", ") + "]<br>");
+document.write("<b>Akhir:</b> [" + hasil.join(", ") + "]");
+
+</script>
+
+</body>
+</html>
